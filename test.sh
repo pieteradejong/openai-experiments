@@ -14,9 +14,8 @@ PY="$VENV/bin/python"
 
 echo "== python"; "$PY" --version
 echo "== deps"; "$PY" -m pip check
-echo "== lint (ruff, as CI)"
-if command -v ruff >/dev/null 2>&1; then git ls-files '*.py' | xargs ruff check
-else echo "ruff not installed — skipped (brew install ruff)"; fi
+echo "== lint (ruff, pinned in requirements.txt)"
+git ls-files '*.py' | xargs "$PY" -m ruff check
 echo "== compile (tracked .py)"
 git ls-files '*.py' | xargs "$PY" -m compileall -q
 echo "== unit"

@@ -1,7 +1,9 @@
-import requests
 import json
+
+import requests
 import sseclient
 from config import Config
+
 
 def performReqWithStreaming():
     reqUrl = 'https://api.openai.com/v1/chat/completions'
@@ -32,7 +34,8 @@ def performReqWithStreaming():
     client = sseclient.SSEClient(request)
     for event in client.events():
         if event.data != '[DONE]':
-            print(json.loads(event.data)['choices'][0]['text'], end="", flush=True)
+            delta = json.loads(event.data)['choices'][0].get('delta', {})
+            print(delta.get('content', ''), end="", flush=True)
 
 if __name__ == "__main__":
     performReqWithStreaming()
